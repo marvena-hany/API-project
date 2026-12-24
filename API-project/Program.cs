@@ -1,5 +1,10 @@
 
 using API_project.Contexts;
+using API_project.Profiles;
+using API_project.Repositories.Classess;
+using API_project.Repositories.Interfaces;
+using API_project.Services.Classess;
+using API_project.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace API_project
@@ -23,6 +28,12 @@ namespace API_project
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
+            builder.Services.AddScoped<IClinicService, ClinicService>();
             #endregion
 
             var app = builder.Build();
