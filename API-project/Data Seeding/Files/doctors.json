@@ -1,0 +1,10 @@
+[
+  {
+    "FullName": "Dr. Ahmed Hassan",
+    "Email": "ahmed.hassan@example.com",
+    "Phone": "01000000000",
+    "Title": "Consultant",
+    "YearsOfExperience": 10,
+    "ClinicId": 1
+  }
+]

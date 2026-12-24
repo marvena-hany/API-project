@@ -1,4 +1,3 @@
-
 using API_project.Contexts;
 using API_project.Profiles;
 using API_project.Repositories.Classess;
@@ -11,7 +10,7 @@ namespace API_project
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +23,7 @@ namespace API_project
             builder.Services.AddSwaggerGen();
 
             #region Services
-            builder.Services.AddDbContext<ClinicDbContext>(options =>
+            builder.Services.AddDbContext<DoctorDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
@@ -33,29 +32,27 @@ namespace API_project
             {
                 config.AddProfile(new MappingProfile());
             });
-            builder.Services.AddScoped<IClinicService, ClinicService>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
             #endregion
 
             var app = builder.Build();
-            app.MigrateAndSeedAsync();
+            await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-               // app.MapOpenApi();
+                // app.MapOpenApi();
                 app.UseSwagger();
                 app.UseSwaggerUI();
-               
             }
 
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
 
-
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

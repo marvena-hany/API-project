@@ -9,8 +9,8 @@ namespace API_project
         public static async Task MigrateAndSeedAsync(this WebApplication app)
         {
             using var scope = app.Services.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<ClinicDbContext>();
-            var logger = scope.ServiceProvider.GetRequiredService<ILogger<ClinicDbContext>>();
+            var dbContext = scope.ServiceProvider.GetRequiredService<DoctorDbContext>();
+            var logger = scope.ServiceProvider.GetRequiredService<ILogger<DoctorDbContext>>();
             var pending = (await dbContext.Database.GetPendingMigrationsAsync()).ToList();
             if(pending.Count>0)
             {
@@ -18,8 +18,10 @@ namespace API_project
                 await dbContext.Database.MigrateAsync();
             }
             var filepath = Path.Combine(app.Environment.ContentRootPath, "Data Seeding", "Files");
-            await ClinicDataSeeder.SeedAsync(dbContext, filepath, logger);
+            await DoctorDataSeeder.SeedAsync(dbContext, filepath, logger);
 
         }
     }
 }
+
+

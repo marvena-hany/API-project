@@ -7,11 +7,11 @@ namespace API_project.Repositories.Classess
 {
     public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity:BaseEntity
     {
-        protected readonly ClinicDbContext _dbContext;
+        protected readonly DoctorDbContext _dbContext;
         protected readonly DbSet<TEntity> _Set;
       
 
-        public GenericRepository(ClinicDbContext dbContext)
+        public GenericRepository(DoctorDbContext dbContext)
         {
 
             _dbContext = dbContext;
