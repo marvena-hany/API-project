@@ -1,4 +1,7 @@
 
+using API_project.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 namespace API_project
 {
     public class Program
@@ -14,6 +17,13 @@ namespace API_project
 
             //builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
+
+            #region Services
+            builder.Services.AddDbContext<ClinicDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            #endregion
 
             var app = builder.Build();
 
