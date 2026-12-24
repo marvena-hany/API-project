@@ -26,6 +26,7 @@ namespace API_project
             #endregion
 
             var app = builder.Build();
+            app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
